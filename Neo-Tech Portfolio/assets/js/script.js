@@ -12,7 +12,9 @@ const sidebar = document.querySelector("[data-sidebar]");
 const sidebarBtn = document.querySelector("[data-sidebar-btn]");
 
 // sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
+if (sidebar && sidebarBtn) {
+  sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
+}
 
 
 
@@ -50,11 +52,14 @@ for (let i = 0; i < testimonialsItem.length; i++) {
 }
 
 // add click event to modal close button
-modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-overlay.addEventListener("click", testimonialsModalFunc);
+if (modalCloseBtn && overlay) {
+  modalCloseBtn.addEventListener("click", testimonialsModalFunc);
+  overlay.addEventListener("click", testimonialsModalFunc);
+}
 
 
 
+/* Category filter & select removed for Samples section
 // custom select variables
 const select = document.querySelector("[data-select]");
 const selectItems = document.querySelectorAll("[data-select-item]");
@@ -112,6 +117,7 @@ for (let i = 0; i < filterBtn.length; i++) {
   });
 
 }
+*/
 
 
 
@@ -144,16 +150,25 @@ const pages = document.querySelectorAll("[data-page]");
 for (let i = 0; i < navigationLinks.length; i++) {
   navigationLinks[i].addEventListener("click", function () {
 
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
+    const targetPage = this.textContent.trim().toLowerCase();
+
+    for (let j = 0; j < pages.length; j++) {
+      if (pages[j].dataset.page === targetPage) {
+        pages[j].classList.add("active");
       } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
+        pages[j].classList.remove("active");
       }
     }
+
+    for (let j = 0; j < navigationLinks.length; j++) {
+      if (navigationLinks[j] === this) {
+        navigationLinks[j].classList.add("active");
+      } else {
+        navigationLinks[j].classList.remove("active");
+      }
+    }
+
+    window.scrollTo(0, 0);
 
   });
 }
@@ -161,22 +176,24 @@ for (let i = 0; i < navigationLinks.length; i++) {
 // WhatsApp form submission
 const contactForm = document.querySelector("[data-form]");
 
-contactForm.addEventListener("submit", function (e) {
-  e.preventDefault(); // stop normal form submit
+if (contactForm) {
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault(); // stop normal form submit
 
-  const fullName = contactForm.querySelector('input[name="fullname"]').value;
-  const email = contactForm.querySelector('input[name="email"]').value;
-  const message = contactForm.querySelector('textarea[name="message"]').value;
+    const fullName = contactForm.querySelector('input[name="fullname"]').value;
+    const email = contactForm.querySelector('input[name="email"]').value;
+    const message = contactForm.querySelector('textarea[name="message"]').value;
 
-  const phoneNumber = "2348145069992"; // <-- PUT YOUR NUMBER HERE (no +)
+    const phoneNumber = "2348145069992"; // <-- PUT YOUR NUMBER HERE (no +)
 
-  const whatsappMessage =
-    `Hello, I have a new contact message:%0A%0A` +
-    `👤 Name: ${fullName}%0A` +
-    `📧 Email: ${email}%0A` +
-    `💬 Message: ${message}`;
+    const whatsappMessage =
+      `Hello, I have a new contact message:%0A%0A` +
+      `👤 Name: ${fullName}%0A` +
+      `📧 Email: ${email}%0A` +
+      `💬 Message: ${message}`;
 
-  const whatsappURL = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
 
-  window.open(whatsappURL, "_blank");
-});
+    window.open(whatsappURL, "_blank");
+  });
+}
