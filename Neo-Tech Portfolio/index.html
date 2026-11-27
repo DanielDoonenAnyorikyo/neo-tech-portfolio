@@ -6,37 +6,25 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Basic SEO Meta Tags -->
+  <!-- Basic SEO Meta Tags -->
+  <meta name="keywords" content="Neo-Tech, Daniel Neo-Tech, Neo-Tech Portfolio, Nigerian Tech CEO, web developer Nigeria, frontend developer Nigeria, graphic designer Nigeria, software developer Nigeria, AI developer Nigeria, tech startup Nigeria, Neo-Tech Vision, tech entrepreneur Africa, UI UX designer Nigeria, coding portfolio">
+  <meta name="description" content="Neo-Tech is a technology brand by Daniel, a Nigerian tech entrepreneur and developer focused on AI, software development, web design, and innovative digital solutions.">
+  <meta name="author" content="Doonen Daniel - Neo-Tech">
 
-<meta name="keywords" content="Neo-Tech, Daniel Neo-Tech, Neo-Tech Portfolio, Nigerian Tech CEO, web developer Nigeria, frontend developer Nigeria, graphic designer Nigeria, software developer Nigeria, AI developer Nigeria, tech startup Nigeria, Neo-Tech Vision, tech entrepreneur Africa, UI UX designer Nigeria, coding portfolio">
+  <title>Neo-Tech | Graphic Designer & Creative Specialist by Daniel</title>
 
-<meta name="description" content="Neo-Tech is a technology brand by Daniel, a Nigerian tech entrepreneur and developer focused on AI, software development, web design, and innovative digital solutions.">
-
-<meta name="author" content="Doonen Daniel - Neo-Tech">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Neo-Tech | Software Developer, AI & Web Solutions by Daniel</title>
-
-
-  <!--
-    - favicon
-  -->
+  <!-- favicon -->
   <link rel="shortcut icon" href="./assets/images/logo.png" type="image/x-icon">
 
-  <!--
-    - custom css link
-  -->
+  <!-- custom css link -->
   <link rel="stylesheet" href="./assets/css/style.css">
 
-  <!--
-    - google font link
-  -->
+  <!-- google font link -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Dark Navy Blue Theme Override -->
+  <!-- Dark Navy Blue Theme & Samples Preview Override -->
   <style>
     :root {
       --bg-primary: #0a1628 !important;
@@ -85,7 +73,86 @@
 
     .filter-select-box button, .select-list { background: linear-gradient(to bottom right, #0d2244, #0a1628) !important; border-color: #1e3a6e !important; }
 
-    .project-item figure::before { background: rgba(10, 22, 40, 0.75) !important; }
+    /* Clear Sample Images (No dark overlay, no eye icon, clean display) */
+    .project-item figure::before,
+    .project-img::before,
+    .project-item-icon-box {
+      display: none !important;
+      opacity: 0 !important;
+      background: transparent !important;
+    }
+
+    .project-img {
+      height: auto !important;
+      aspect-ratio: 4 / 5;
+      background: #071020 !important;
+      border: 1px solid #1e3a6e;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .project-img img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      filter: none !important;
+      opacity: 1 !important;
+      transition: transform 0.3s ease !important;
+    }
+
+    .project-item:hover .project-img img {
+      transform: scale(1.04) !important;
+    }
+
+    /* Fullscreen Lightbox Preview Modal */
+    .sample-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 13, 26, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      cursor: zoom-out;
+    }
+
+    .sample-lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sample-lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      border: 2px solid #1e3a6e;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      object-fit: contain;
+    }
+
+    .sample-lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: #0d2244;
+      color: #e8f0ff;
+      border: 1px solid #1e3a6e;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
 
     .separator { background: #1e3a6e !important; }
 
@@ -108,16 +175,10 @@
 
 <body>
 
-  <!--
-    - #MAIN
-  -->
-
+  <!-- #MAIN -->
   <main>
 
-    <!--
-      - #SIDEBAR
-    -->
-
+    <!-- #SIDEBAR -->
     <aside class="sidebar" data-sidebar>
 
       <div class="sidebar-info">
@@ -129,12 +190,11 @@
         <div class="info-content">
           <h1 class="name" title="Doonen Daniel">Doonen Daniel</h1>
 
-          <p class="title">Web developer, Graphic Designer, <br> Software Troubleshooter/ Installer</p>
+          <p class="title">Graphic Designer, Web Developer, <br> Software Troubleshooter/ Installer</p>
         </div>
 
         <button class="info_more-btn" data-sidebar-btn>
           <span>Show Contacts</span>
-
           <ion-icon name="chevron-down"></ion-icon>
         </button>
 
@@ -147,59 +207,43 @@
         <ul class="contacts-list">
 
           <li class="contact-item">
-
             <div class="icon-box">
               <ion-icon name="mail-outline"></ion-icon>
             </div>
-
             <div class="contact-info">
               <p class="contact-title">Email</p>
-
               <a href="mailto:doonendanielanyorikyo@gmail.com" class="contact-link">doonendanielanyorikyo@gmail.com</a>
             </div>
-
           </li>
 
           <li class="contact-item">
-
             <div class="icon-box">
               <ion-icon name="phone-portrait-outline"></ion-icon>
             </div>
-
             <div class="contact-info">
               <p class="contact-title">Phone</p>
-
               <a href="tel:+2348145069992" class="contact-link">+234 81 4506 9992</a>
             </div>
-
           </li>
 
           <li class="contact-item">
-
             <div class="icon-box">
               <ion-icon name="calendar-outline"></ion-icon>
             </div>
-
             <div class="contact-info">
               <p class="contact-title">Birthday</p>
-
               <time datetime="2008-01-19">January 19, 2008</time>
             </div>
-
           </li>
 
           <li class="contact-item">
-
             <div class="icon-box">
               <ion-icon name="location-outline"></ion-icon>
             </div>
-
             <div class="contact-info">
               <p class="contact-title">Location</p>
-
               <address>Makurdi, Benue-Nigeria</address>
             </div>
-
           </li>
 
         </ul>
@@ -226,22 +270,16 @@
 
     </aside>
 
-    <!--
-      - #main-content
-    -->
-
+    <!-- #main-content -->
     <div class="main-content">
 
-      <!--
-        - #NAVBAR
-      -->
-
+      <!-- #NAVBAR -->
       <nav class="navbar">
 
         <ul class="navbar-list">
 
           <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
+            <button class="navbar-link active" data-nav-link>About</button>
           </li>
 
           <li class="navbar-item">
@@ -249,7 +287,7 @@
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
+            <button class="navbar-link" data-nav-link>Samples</button>
           </li>
 
           <li class="navbar-item">
@@ -260,11 +298,8 @@
 
       </nav>
 
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
+      <!-- #ABOUT -->
+      <article class="about active" data-page="about">
 
         <header>
           <h2 class="h2 article-title">About me</h2>
@@ -273,23 +308,16 @@
         <section class="about-text">
           <p>
             I'm Creative Tech Specialist from Benue, Nigeria, currently working in Elishammah Prints and Publishing.
-            I enjoy
-            turning complex problems into simple, beautiful and intuitive designs, making my passion for scalable, structured and responsive web designs a reality.
+            I enjoy turning complex problems into simple, beautiful and intuitive designs, making my passion for scalable, structured and responsive visual and web designs a reality.
           </p>
 
           <p>
-            My job is to build your website so that it is functional and user-friendly but at the same time attractive.
-            Moreover, I
-            add personal touch to your product and make sure that is eye-catching and easy to use. My aim is to bring
-            across your
-            message and identity in the most creative way.
+            My job is to craft eye-catching graphics and build your brand and website so that they are functional and user-friendly while remaining visually compelling.
+            Moreover, I add a personal touch to your product and make sure it stands out. My aim is to bring across your message and identity in the most creative way.
           </p>
         </section>
 
-        <!--
-          - service
-        -->
-
+        <!-- service -->
         <section class="service">
 
           <h3 class="h3 service-title">What I do</h3>
@@ -299,8 +327,28 @@
             <li class="service-item">
 
               <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg
-                " alt="design icon" width="40">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4a9eff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Graphic Design</h4>
+
+                <p class="service-item-text">
+                  Eye-catching flyers, brand identities, social media visuals, logos, and print materials designed with CorelDRAW, Photoshop, and Canva.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-design.svg" alt="design icon" width="40">
               </div>
 
               <div class="service-content-box">
@@ -335,7 +383,7 @@
                 <h4 class="h4 service-item-title">Software Installation/Troubleshooting</h4>
 
                 <p class="service-item-text">
-                Installations and troubleshooting of divers system softwares; Graphics, Development, Networks settings, etc.
+                  Installations and troubleshooting of divers system softwares; Graphics, Development, Networks settings, etc.
                 </p>
               </div>
 
@@ -347,7 +395,7 @@
                 <h4 class="h4 service-item-title">Data Entry</h4>
 
                 <p class="service-item-text">
-                 Data entry with using divers platforms, eg., MS Office, Google Workspace, etc.
+                  Data entry with using divers platforms, eg., MS Office, Google Workspace, etc.
                 </p>
               </div>
 
@@ -357,10 +405,7 @@
 
         </section>
 
-        <!--
-          - testimonials
-        -->
-
+        <!-- testimonials -->
         <section class="testimonials">
 
           <h3 class="h3 testimonials-title">Testimonials</h3>
@@ -396,7 +441,7 @@
 
                 <div class="testimonials-text" data-testimonials-text>
                   <p>
-                   Web Development/Design <br> Nicely done.
+                    Web Development/Design <br> Nicely done.
                   </p>
                 </div>
 
@@ -407,10 +452,7 @@
 
         </section>
 
-        <!--
-          - testimonials modal
-        -->
-
+        <!-- testimonials modal -->
         <div class="modal-container" data-modal-container>
 
           <div class="overlay" data-overlay></div>
@@ -434,11 +476,9 @@
               <h4 class="h3 modal-title" data-modal-title>Doris Anande</h4>
 
               <time datetime="2025-01-15">15 Jan, 2025</time>
-                    Software Installation/Troubleshooting<br> You did well.
+              Software Installation/Troubleshooting<br> You did well.
               <div data-modal-text>
-                <p>
-               
-                </p>
+                <p></p>
               </div>
 
             </div>
@@ -449,10 +489,7 @@
 
       </article>
 
-      <!--
-        - #RESUME
-      -->
-
+      <!-- #RESUME -->
       <article class="resume" data-page="resume">
 
         <header>
@@ -472,39 +509,21 @@
           <ol class="timeline-list">
 
             <li class="timeline-item">
-
               <h4 class="h4 timeline-item-title">Intercontinental College of Tech., Makurdi.</h4>
-
               <span>2025</span>
-
-              <p class="timeline-text">
-                High School Certificate
-              </p>
-
+              <p class="timeline-text">High School Certificate</p>
             </li>
 
             <li class="timeline-item">
-
               <h4 class="h4 timeline-item-title">Lady Victoria Academy, Makurdi</h4>
-
               <span>2021 — 2024</span>
-
-              <p class="timeline-text">
-               Junior Secondary School Certificate
-              </p>
-
+              <p class="timeline-text">Junior Secondary School Certificate</p>
             </li>
 
             <li class="timeline-item">
-
               <h4 class="h4 timeline-item-title">Conerstone Academy, Makurdi.</h4>
-
               <span>2015 — 2020</span>
-
-              <p class="timeline-text">
-                First School Leaving Certificate
-              </p>
-
+              <p class="timeline-text">First School Leaving Certificate</p>
             </li>
 
           </ol>
@@ -524,28 +543,20 @@
           <ol class="timeline-list">
 
             <li class="timeline-item">
-
               <h4 class="h4 timeline-item-title">Operator-Pinnacle Graphics</h4>
-
               <span>June, 2023 — Nov., 2023</span>
-
               <p class="timeline-text">
-              <span> Responsibilities </span>
-              - Receive and welcome customers<br>
-              - Preparing a montly report on workdone<br>
-              - Graphic designs<br>
-              - Software installation
-
+                <span> Responsibilities </span>
+                - Receive and welcome customers<br>
+                - Preparing a montly report on workdone<br>
+                - Graphic designs<br>
+                - Software installation
               </p>
-
             </li>
 
             <li class="timeline-item">
-
               <h4 class="h4 timeline-item-title">Manager-Elishammah Prints and Publishing</h4>
-
               <span>2024 — present</span>
-
               <p class="timeline-text">
                 <span> Responsibilities </span>
                 - Receive and welcome customers <br>
@@ -555,7 +566,6 @@
                 - Making designs; CorelDRAW, Photoshop, Canva, UI/UX, etc.<br>
                 - Web Development and Design
               </p>
-
             </li>
 
           </ol>
@@ -569,68 +579,53 @@
           <ul class="skills-list content-card">
 
             <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Web design</h5>
-                <data value="70">70%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
               <div class="title-wrapper">
                 <h5 class="h5">Graphic design</h5>
-                <data value="80">80%</data>
+                <data value="90">90%</data>
               </div>
-
               <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 80%;"></div>
+                <div class="skill-progress-fill" style="width: 90%;"></div>
               </div>
-
             </li>
 
             <li class="skills-item">
-
               <div class="title-wrapper">
                 <h5 class="h5">Branding</h5>
                 <data value="90">90%</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 90%;"></div>
               </div>
-
             </li>
 
             <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">Web design</h5>
+                <data value="70">70%</data>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 70%;"></div>
+              </div>
+            </li>
 
+            <li class="skills-item">
               <div class="title-wrapper">
                 <h5 class="h5">WordPress</h5>
                 <data value="50">50%</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 50%;"></div>
               </div>
-
             </li>
 
             <li class="skills-item">
-
               <div class="title-wrapper">
                 <h5 class="h5">Software Installation/Troubleshooting</h5>
                 <data value="90">90%</data>
               </div>
-
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 90%;"></div>
               </div>
-
             </li>
 
           </ul>
@@ -639,335 +634,232 @@
 
       </article>
 
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="portfolio">
+      <!-- #SAMPLES -->
+      <article class="portfolio" data-page="samples">
 
         <header>
-          <h2 class="h2 article-title">Portfolio</h2>
+          <h2 class="h2 article-title">Samples</h2>
         </header>
 
         <section class="projects">
 
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web design</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web development</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web design</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web development</button>
-              </li>
-
-            </ul>
-
-          </div>
-
           <ul class="project-list">
 
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
+            <!-- Active Graphic Design Samples -->
 
+            <li class="project-item active">
+              <a href="./assets/images/Flyer-1.jpg" class="sample-preview-link">
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  <img src="./assets/images/Flyer-1.jpg" alt="Flyer 1" loading="lazy">
+                </figure>
+              </a>
+            </li>
 
+            <li class="project-item active">
+              <a href="./assets/images/mine.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/mine.jpg" alt="Graphic Design Sample" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/Estate design.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/Estate design.jpg" alt="Estate Design" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/1768259661877.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/1768259661877.jpg" alt="Design Sample" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/IMG-20260401-WA0029.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/IMG-20260401-WA0029.jpg" alt="Design Sample" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/Confidence's Flyer4.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/Confidence's Flyer4.jpg" alt="Confidence's Flyer" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/JOTTER..jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/JOTTER..jpg" alt="Jotter Cover Design" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/BEST CAKE Christmas flyer.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/BEST CAKE Christmas flyer.jpg" alt="Best Cake Christmas Flyer" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/Blessed Cakes.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/Blessed Cakes.jpg" alt="Blessed Cakes Flyer" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/Best Cake Flyer 2025.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/Best Cake Flyer 2025.jpg" alt="Best Cake Flyer 2025" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/Free Indeed-RCCG.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/Free Indeed-RCCG.jpg" alt="Free Indeed RCCG Flyer" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/Flyer.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/Flyer.jpg" alt="Promotional Flyer" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/Esther My G.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/Esther My G.jpg" alt="Esther My G Design" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <li class="project-item active">
+              <a href="./assets/images/EPP 2.jpg" class="sample-preview-link">
+                <figure class="project-img">
+                  <img src="./assets/images/EPP 2.jpg" alt="Elishammah Prints and Publishing Design" loading="lazy">
+                </figure>
+              </a>
+            </li>
+
+            <!-- Commented Out Previous Images
+            <li class="project-item active" data-filter-item data-category="web development">
+              <a href="#">
+                <figure class="project-img">
                   <img src="./assets/images/project-1.jpg" alt="finance" loading="lazy">
                 </figure>
-
                 <h3 class="project-title"></h3>
-
                 <p class="project-category">Web development</p>
-
               </a>
             </li>
 
-            <li class="project-item  active" data-filter-item data-category="web development">
+            <li class="project-item active" data-filter-item data-category="web development">
               <a href="#">
-
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
                   <img src="./assets/images/project-2.png" alt="orizon" loading="lazy">
                 </figure>
-
                 <h3 class="project-title"></h3>
-
                 <p class="project-category">Web development</p>
-
               </a>
             </li>
 
-            <li class="project-item  active" data-filter-item data-category="web design">
+            <li class="project-item active" data-filter-item data-category="web design">
               <a href="#">
-
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
                   <img src="./assets/images/project-3.jpg" alt="fundo" loading="lazy">
                 </figure>
-
                 <h3 class="project-title"></h3>
-
                 <p class="project-category">Web design</p>
-
               </a>
             </li>
 
-            <li class="project-item  active" data-filter-item data-category="web design">
+            <li class="project-item active" data-filter-item data-category="web design">
               <a href="#">
-
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
                   <img src="./assets/images/project-5.png" alt="dsm." loading="lazy">
                 </figure>
-
                 <h3 class="project-title"></h3>
-
                 <p class="project-category">Web design</p>
-
               </a>
             </li>
 
-            <li class="project-item  active" data-filter-item data-category="web design">
+            <li class="project-item active" data-filter-item data-category="web design">
               <a href="#">
-
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
                   <img src="./assets/images/project-2.png" alt="orizon" loading="lazy">
                 </figure>
-
                 <h3 class="project-title"></h3>
-
                 <p class="project-category">Web development</p>
-
               </a>
             </li>
 
-            <li class="project-item  active" data-filter-item data-category="web design">
+            <li class="project-item active" data-filter-item data-category="web design">
               <a href="#">
-
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/mine.jpg" alt="orizon" loading="lazy">
-                </figure>
-
-                <h3 class="project-title"></h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
                   <img src="./assets/images/Sounds.jpg" alt="orizon" loading="lazy">
                 </figure>
-
                 <h3 class="project-title"></h3>
-
                 <p class="project-category">Web development</p>
-
               </a>
             </li>
 
-            <li class="project-item  active" data-filter-item data-category="web design">
+            <li class="project-item active" data-filter-item data-category="web design">
               <a href="#">
-
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/EPP 2.jpg" alt="orizon" loading="lazy">
-                </figure>
-
-                <h3 class="project-title"></h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/Flyer.jpg" alt="orizon" loading="lazy">
-                </figure>
-
-                <h3 class="project-title"></h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/Flyer-1.jpg" alt="orizon" loading="lazy">
-                </figure>
-
-                <h3 class="project-title"></h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/Confidence's Flyer4.jpg" alt="orizon" loading="lazy">
-                </figure>
-
-                <h3 class="project-title"></h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
                   <img src="./assets/images/Estate design2.jpg" alt="orizon" loading="lazy">
                 </figure>
-
                 <h3 class="project-title"></h3>
-
                 <p class="project-category">Web development</p>
-
               </a>
             </li>
 
-            <li class="project-item  active" data-filter-item data-category="web design">
+            <li class="project-item active" data-filter-item data-category="web design">
               <a href="#">
-
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
                   <img src="./assets/images/project-6.png" alt="metaspark" loading="lazy">
                 </figure>
-
                 <h3 class="project-title"></h3>
-
                 <p class="project-category">Web design</p>
-
               </a>
             </li>
 
-            <li class="project-item  active" data-filter-item data-category="web development">
+            <li class="project-item active" data-filter-item data-category="web development">
               <a href="#">
-
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
                   <img src="./assets/images/project-7.png" alt="summary" loading="lazy">
                 </figure>
-
                 <h3 class="project-title"></h3>
-
                 <p class="project-category">Web development</p>
-
               </a>
             </li>
 
-            <li class="project-item  active" data-filter-item data-category="web development">
+            <li class="project-item active" data-filter-item data-category="web development">
               <a href="#">
-
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
                   <img src="./assets/images/project-9.png" alt="arrival" loading="lazy">
                 </figure>
-
                 <h3 class="project-title"></h3>
-
                 <p class="project-category">Web development</p>
-
               </a>
             </li>
+            -->
 
           </ul>
 
@@ -975,10 +867,7 @@
 
       </article>
 
-      <!--
-        - #CONTACT
-      -->
-
+      <!-- #CONTACT -->
       <article class="contact" data-page="contact">
 
         <header>
@@ -1020,24 +909,59 @@
 
   </main>
 
-  <!--
-    - custom js link
-  -->
+  <!-- Fullscreen Image Preview Lightbox -->
+  <div class="sample-lightbox" id="sampleLightbox">
+    <button class="sample-lightbox-close" id="sampleLightboxClose" aria-label="Close preview">&times;</button>
+    <img src="" alt="Full sample preview" id="sampleLightboxImg">
+  </div>
+
+  <!-- custom js link -->
   <script src="./assets/js/script.js"></script>
 
-  <!-- Auto-open contacts on page load (especially mobile) -->
+  <!-- Auto-open contacts & Sample Lightbox Preview -->
   <script>
     window.addEventListener('DOMContentLoaded', function () {
       var sidebar = document.querySelector('[data-sidebar]');
       if (sidebar) {
         sidebar.classList.add('active');
       }
+
+      var lightbox = document.getElementById('sampleLightbox');
+      var lightboxImg = document.getElementById('sampleLightboxImg');
+      var lightboxClose = document.getElementById('sampleLightboxClose');
+
+      document.querySelectorAll('.sample-preview-link').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var img = this.querySelector('img');
+          if (img) {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add('active');
+          }
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        lightboxImg.src = '';
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+          closeLightbox();
+        }
+      });
     });
   </script>
 
-  <!--
-    - ionicon link
-  -->
+  <!-- ionicon link -->
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
